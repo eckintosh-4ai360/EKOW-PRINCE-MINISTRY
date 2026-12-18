@@ -1,9 +1,9 @@
 import pg from 'pg';
 import bcrypt from 'bcryptjs';
 
-// Node loads .env.local with --env-file-if-exists when running the script.
+// The db:init command loads .env and .env.local with --env-file-if-exists.
 if (!process.env.DATABASE_URL || !process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 12) {
-  console.error('Set DATABASE_URL, ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters in .env.local.');
+  console.error('For initial setup, set DATABASE_URL, ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters in .env or .env.local.');
   process.exit(1);
 }
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });

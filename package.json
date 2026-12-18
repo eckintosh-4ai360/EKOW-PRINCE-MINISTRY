@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "db:init": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/init-db.mjs"
+    "db:init": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/init-db.mjs",
+    "db:seed-media": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/seed-site-media.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

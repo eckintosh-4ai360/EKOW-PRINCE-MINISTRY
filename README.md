@@ -8,9 +8,13 @@ A public ministry website and private administrator portal, built with Next.js a
 2. Create a Neon PostgreSQL database and copy its connection string.
 3. Copy `.env.example` to `.env.local`. Set `DATABASE_URL`, a random `SESSION_SECRET` of at least 32 characters, `ADMIN_EMAIL`, and an `ADMIN_PASSWORD` of at least 12 characters. Generate a secret with `openssl rand -base64 48`.
 4. Run `npm run db:init` to create the tables and the first administrator. Re-running it does not reset an existing administrator's password.
-5. Run `npm run dev` and open http://localhost:3000. Sign in at http://localhost:3000/admin/login.
+5. Remove `ADMIN_PASSWORD` from the environment file after the administrator is created. The account password is stored as a bcrypt hash in the database.
+6. Run `npm run db:seed-media` to store the website logo and photos in Neon. Repeat this command whenever the WebP files in `assets/site-media` are updated.
+7. Run `npm run dev` and open http://localhost:3000. Sign in at http://localhost:3000/admin/login.
 
-The database initialization command reads `.env.local` directly using Node's `--env-file-if-exists` option (available in current Node versions). Never commit `.env.local` or share its values.
+The database initialization command reads `.env` and `.env.local` using Node's `--env-file-if-exists` option. Never commit environment files or share their values.
+
+For Vercel runtime, configure `DATABASE_URL` and `SESSION_SECRET` as server-side environment variables. Do not use the `NEXT_PUBLIC_` prefix. `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only used by the local initialization command and are not needed for deployed login. Remove them from Vercel if present, and redeploy for environment changes to take effect.
 
 ## What is included
 
@@ -22,6 +26,6 @@ The database initialization command reads `.env.local` directly using Node's `--
 
 This initial build requires further security and operational work before production use: configure HTTPS and trusted deployment origins, add login rate limiting and account recovery, set up backups and monitoring, confirm privacy/consent procedures, and test access controls and restore procedures. Configure a managed upload/storage strategy if file volume exceeds the Neon database's capacity. Only a single administrator role is implemented; user management and other roles are not yet included. Event management, emergency case management, public forms, and a full audit log are future work.
 
-Replace the placeholder contact details, mobile money number, account name, branding, and imagery after they are approved. The site currently uses remotely hosted illustrative stock imagery, so obtain appropriately licensed and approved imagery before launch.
+Replace the placeholder contact details, mobile money number, and account name after they are approved. Public site images are served from the `site_media` database table; the deployment must use the same database or have its own media loaded with `npm run db:seed-media`.
 
 # EKOW-PRINCE-MINISTRY
