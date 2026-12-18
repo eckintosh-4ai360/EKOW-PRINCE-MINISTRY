@@ -9,7 +9,9 @@
     "db:init": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/init-db.mjs",
     "db:seed-media": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/seed-site-media.mjs",
     "db:migrate-profile-photos": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-profile-photos.mjs",
-    "db:migrate-children": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-children.mjs"
+    "db:migrate-children": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-children.mjs",
+    "format": "prettier --write app lib scripts package.json jsconfig.json README.md .prettierrc.json",
+    "format:check": "prettier --check app lib scripts package.json jsconfig.json README.md .prettierrc.json"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -21,5 +23,8 @@
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }

@@ -6,4 +6,6 @@ try {
     ADD COLUMN IF NOT EXISTS number_of_children INTEGER,
     ADD COLUMN IF NOT EXISTS children_names TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[]`);
   console.log('Beneficiary children fields are ready.');
-} finally { await pool.end(); }
+} finally {
+  await pool.end();
+}

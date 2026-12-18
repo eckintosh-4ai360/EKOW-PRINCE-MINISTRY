@@ -2,8 +2,15 @@ import pg from 'pg';
 import bcrypt from 'bcryptjs';
 
 // The db:init command loads .env and .env.local with --env-file-if-exists.
-if (!process.env.DATABASE_URL || !process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD.length < 12) {
-  console.error('For initial setup, set DATABASE_URL, ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters in .env or .env.local.');
+if (
+  !process.env.DATABASE_URL ||
+  !process.env.ADMIN_EMAIL ||
+  !process.env.ADMIN_PASSWORD ||
+  process.env.ADMIN_PASSWORD.length < 12
+) {
+  console.error(
+    'For initial setup, set DATABASE_URL, ADMIN_EMAIL and an ADMIN_PASSWORD of at least 12 characters in .env or .env.local.'
+  );
   process.exit(1);
 }
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
@@ -17,6 +24,15 @@ try {
     CREATE TABLE IF NOT EXISTS audit_logs (id BIGSERIAL PRIMARY KEY, user_id BIGINT REFERENCES users(id), action TEXT NOT NULL, record_id BIGINT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
   `);
   const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
-  const result = await pool.query('INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id', [process.env.ADMIN_EMAIL.trim().toLowerCase(), hash]);
-  console.log(result.rowCount ? 'Database initialized and administrator created.' : 'Database initialized. Administrator already exists; password was not changed.');
-} finally { await pool.end(); }
+  const result = await pool.query(
+    'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
+    [process.env.ADMIN_EMAIL.trim().toLowerCase(), hash]
+  );
+  console.log(
+    result.rowCount
+      ? 'Database initialized and administrator created.'
+      : 'Database initialized. Administrator already exists; password was not changed.'
+  );
+} finally {
+  await pool.end();
+}

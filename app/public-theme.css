@@ -1,0 +1,273 @@
+/* Public website palette inspired by the ministry logo. */
+.public-site {
+  --forest: #46117d;
+  --ink: #2b1b3e;
+  --line: #ece5f0;
+  --purple: #46117d;
+  --purple-deep: #281044;
+  --teal: #007c79;
+  --gold: #ffac32;
+  --pink: #e52b73;
+  color: var(--ink);
+  background: #fff;
+}
+
+.public-site .announcement {
+  background: var(--purple-deep);
+  color: #e8ddf2;
+}
+
+.public-site .announcement a,
+.public-site .announcement a svg {
+  color: #ffc96e;
+}
+
+.public-site .site-header {
+  background: #fff;
+}
+
+.public-site .main-nav {
+  color: #54465f;
+}
+
+.public-site .main-nav a:hover,
+.public-site .under-link:hover {
+  color: var(--teal);
+}
+
+.public-site .header-admin {
+  border-color: #ddd0e7;
+  color: var(--purple);
+}
+
+.public-site .button-dark {
+  background: var(--purple);
+  color: #fff;
+}
+
+.public-site .button-dark:hover {
+  background: #5d1c99;
+}
+
+.public-site .button-cream {
+  background: #fff;
+  color: var(--purple);
+}
+
+.public-site .hero {
+  background: #3e2452;
+}
+
+.public-site .hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(31, 11, 54, 0.94) 0%,
+    rgba(45, 17, 66, 0.8) 36%,
+    rgba(16, 37, 47, 0.2) 100%
+  );
+}
+
+.public-site .eyebrow {
+  color: var(--teal);
+}
+
+.public-site .eyebrow span {
+  background: var(--teal);
+}
+
+.public-site .eyebrow.light {
+  color: #f5eafa;
+}
+
+.public-site .eyebrow.light span {
+  background: #ffbc59;
+}
+
+.public-site .hero h1 em,
+.public-site .donate-inner h2 em {
+  color: #ffc067;
+}
+
+.public-site .hero-content > p {
+  color: #f0e9f5;
+}
+
+.public-site .hero-side span,
+.public-site .footer-spark {
+  color: #ffb64c;
+}
+
+.public-site .intro h2 em,
+.public-site .section-heading h2 em,
+.public-site .contact-section h2 em,
+.public-site .quote-inner p em {
+  color: var(--teal);
+}
+
+.public-site .intro-copy .lead {
+  color: #422660;
+}
+
+.public-site .intro-copy > p:not(.lead),
+.public-site .contact-section > div > p,
+.public-site .section-heading > p {
+  color: #6c6172;
+}
+
+.public-site .under-link {
+  border-color: #cc9ce5;
+  color: var(--purple);
+}
+
+.public-site .values-strip {
+  background: #eef9f7;
+}
+
+.public-site .values-inner {
+  color: #126e6d;
+}
+
+.public-site .values-inner i {
+  color: #d97c16;
+}
+
+.public-site .work-section {
+  background: #faf8fc;
+}
+
+.public-site .program-card {
+  border-color: #eee7f2;
+}
+
+.public-site .card-top {
+  color: #9c88a8;
+}
+
+.public-site .icon-box {
+  background: #f0e7f8;
+  color: var(--purple);
+}
+
+.public-site .program-card:nth-child(2) .icon-box {
+  background: #fceaf2;
+  color: #bb1d5c;
+}
+
+.public-site .program-card:nth-child(3) .icon-box {
+  background: #e3f6f2;
+  color: var(--teal);
+}
+
+.public-site .program-card p {
+  color: #716779;
+}
+
+.public-site .program-card > a {
+  color: var(--teal);
+}
+
+.public-site .image-caption {
+  background: #fff;
+  color: var(--purple);
+}
+
+.public-site .image-caption span {
+  color: #d8790d;
+}
+
+.public-site .story-copy {
+  background: #075f60;
+}
+
+.public-site .story-copy h2 em {
+  color: #ffe1a8;
+}
+
+.public-site .story-copy > p {
+  color: #d8f1ed;
+}
+
+.public-site .story-links a,
+.public-site .story-links a:last-child {
+  border-color: #68a7a1;
+}
+
+.public-site .story-links a span {
+  color: #c1e5df;
+}
+
+.public-site .quote-section {
+  background: #fbf7fc;
+}
+
+.public-site .quote-inner > svg {
+  color: #bc71a1;
+  fill: #f6d7e7;
+}
+
+.public-site .quote-inner span {
+  color: #83718d;
+}
+
+.public-site .donate-section {
+  background: #35105d;
+}
+
+.public-site .donate-inner > div > p {
+  color: #e2d6ed;
+}
+
+.public-site .donation-card {
+  background: #fff;
+  color: var(--ink);
+}
+
+.public-site .donation-icon {
+  background: #fce8f1;
+  color: #c82165;
+}
+
+.public-site .donation-card p,
+.public-site .donation-card > small {
+  color: #716579;
+}
+
+.public-site .momo-placeholder {
+  background: #f1f9f7;
+  border-left: 3px solid #0c938c;
+}
+
+.public-site .momo-placeholder small,
+.public-site .momo-placeholder span {
+  color: #597772;
+}
+
+.public-site .donation-card > a {
+  color: var(--purple);
+}
+
+.public-site .contact-details > div {
+  color: var(--teal);
+}
+
+.public-site .contact-details small {
+  color: #897795;
+}
+
+.public-site .contact-details b {
+  color: #352142;
+}
+
+.public-site footer {
+  background: #241039;
+  color: #e9dff0;
+}
+
+.public-site .footer-top p {
+  color: #d2c2de;
+}
+
+.public-site .footer-bottom {
+  border-color: #563d67;
+  color: #c6b4d0;
+}

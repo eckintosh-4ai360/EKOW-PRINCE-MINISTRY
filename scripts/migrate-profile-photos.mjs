@@ -10,4 +10,6 @@ try {
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`);
   console.log('Profile photo storage is ready.');
-} finally { await pool.end(); }
+} finally {
+  await pool.end();
+}
