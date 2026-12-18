@@ -27,3 +27,19 @@ export function RecordActions({id}) {
  async function upload(e){e.preventDefault();setBusy(true);setError('');try{const res=await fetch(`/api/records/${id}/attachments`,{method:'POST',body:new FormData(e.currentTarget)});const data=await res.json();if(!res.ok)setError(data.error);else{e.target.reset();router.refresh();}}catch{setError('Unable to upload.');}finally{setBusy(false);}}
  return <><div className="profile-actions-grid"><form className="form-panel compact-form" onSubmit={assistance}><h3>Record assistance</h3><p>Add support provided to this beneficiary.</p><label>Date<input type="date" name="assistance_date" required defaultValue={new Date().toISOString().slice(0,10)}/></label><label>Type<select name="type" required><option>Food</option><option>Clothing</option><option>Cash assistance</option><option>Medical care</option><option>School support</option><option>Household items</option><option>Emergency support</option><option>Transportation</option><option>Other</option></select></label><label>Details<textarea name="description" rows="2" placeholder="What support was provided?"/></label><button className="button button-dark" disabled={busy}><Plus size={16}/> Add assistance</button></form><form className="form-panel compact-form" onSubmit={upload}><h3>Upload a document or photo</h3><p>Keep relevant files together with this record.</p><label>Choose a file<input type="file" name="file" accept="image/jpeg,image/png,image/webp,application/pdf" required/><small>JPG, PNG, WebP or PDF. Maximum 5 MB.</small></label><button className="button button-outline" disabled={busy}><Upload size={16}/> Upload file</button></form></div>{error && <p className="form-error" role="alert">{error}</p>}</>;
 }
+
+export function ArchiveRecordButton({ id, name, restore = false }) {
+ const [busy,setBusy]=useState(false), [error,setError]=useState(''); const router=useRouter();
+ async function changeState(){
+  if(!restore && !window.confirm(`Delete ${name}'s record? It will be moved to archived records and can be restored later.`))return;
+  setBusy(true);setError('');
+  try {
+   const response=await fetch(`/api/records/${id}`,{method:restore?'PATCH':'DELETE'});
+   const result=await response.json();
+   if(!response.ok){setError(result.error || 'Unable to update record.');return;}
+   if(!restore)router.push('/admin/records');
+   router.refresh();
+  } catch {setError('Unable to update record. Please try again.');} finally {setBusy(false);}
+ }
+ return <span className="archive-action"><button type="button" onClick={changeState} disabled={busy} className={restore?'button button-outline':'button button-danger'}>{busy ? 'Please wait…' : restore ? 'Restore' : 'Delete record'}</button>{error && <span className="archive-error" role="alert">{error}</span>}</span>;
+}

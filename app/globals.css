@@ -24,3 +24,8 @@
 .profile-identity{display:flex;align-items:center;gap:20px;min-width:0}
 .profile-photo{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid #e8efe5;flex-shrink:0}
 @media(max-width:500px){.profile-photo{width:68px;height:68px}.profile-identity{gap:12px}}
+
+.profile-controls{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.archive-action{display:inline-flex;flex-direction:column;gap:6px}
+.button-danger{border:1px solid #e6c8c5;background:#fff;color:#a4423b}
+.archive-error{font-size:11px;color:#a4423b;white-space:normal}
