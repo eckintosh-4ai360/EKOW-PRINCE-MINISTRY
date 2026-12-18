@@ -271,3 +271,17 @@
   border-color: #563d67;
   color: #c6b4d0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.public-site) {
+    scroll-behavior: auto;
+  }
+
+  .public-site .button {
+    transition: none;
+  }
+
+  .public-site .button:hover {
+    transform: none;
+  }
+}

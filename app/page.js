@@ -1,5 +1,6 @@
 import './public-theme.css';
 import Link from 'next/link';
+import Reveal from './components/reveal';
 import {
   ArrowDown,
   ArrowRight,
@@ -68,7 +69,7 @@ export default function Home() {
       <section className="hero" id="home">
         <div className="hero-photo" />
         <div className="hero-overlay" />
-        <div className="hero-content wrap">
+        <Reveal className="hero-content wrap">
           <div className="eyebrow light">
             <span /> A MINISTRY OF COMPASSION IN GHANA
           </div>
@@ -89,7 +90,7 @@ export default function Home() {
               Discover our story <ArrowRight size={17} />
             </a>
           </div>
-        </div>
+        </Reveal>
         <a className="scroll-cue" href="#about">
           <ArrowDown size={16} /> SCROLL TO EXPLORE
         </a>
@@ -97,7 +98,7 @@ export default function Home() {
           TOGETHER, WE CAN DO MORE <span>✳</span>
         </div>
       </section>
-      <section className="intro section wrap" id="about">
+      <Reveal as="section" className="intro section wrap" id="about">
         <div>
           <div className="eyebrow">
             <span /> WELCOME TO EKOW PRINCE MINISTRIES
@@ -118,7 +119,7 @@ export default function Home() {
             Get to know our work <ArrowUpRight size={17} />
           </a>
         </div>
-      </section>
+      </Reveal>
       <section className="values-strip">
         <div className="wrap values-inner">
           <span>FAITH IN ACTION</span>
@@ -132,7 +133,7 @@ export default function Home() {
       </section>
       <section className="section work-section" id="work">
         <div className="wrap">
-          <div className="section-heading">
+          <Reveal className="section-heading">
             <div>
               <div className="eyebrow">
                 <span /> WHAT WE DO
@@ -147,10 +148,15 @@ export default function Home() {
               From immediate needs to lasting change, we show up with open hearts and practical
               support.
             </p>
-          </div>
+          </Reveal>
           <div className="program-grid">
             {programs.map(({ icon: Icon, number, title, copy }) => (
-              <article className="program-card" key={number}>
+              <Reveal
+                as="article"
+                className="program-card"
+                key={number}
+                delay={(Number(number) - 1) * 0.08}
+              >
                 <div className="card-top">
                   <span className="icon-box">
                     <Icon size={25} />
@@ -162,7 +168,7 @@ export default function Home() {
                 <a href="#contact" aria-label={`Ask about ${title}`}>
                   <ArrowUpRight size={20} />
                 </a>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -173,7 +179,7 @@ export default function Home() {
             <span>✳</span> COMMUNITY. CARE. CONNECTION.
           </div>
         </div>
-        <div className="story-copy">
+        <Reveal className="story-copy">
           <div className="eyebrow light">
             <span /> THERE IS ROOM FOR YOU HERE
           </div>
@@ -197,16 +203,16 @@ export default function Home() {
               <span>03</span> Request assistance <ArrowUpRight size={19} />
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
       <section className="quote-section section">
-        <div className="wrap quote-inner">
+        <Reveal className="wrap quote-inner">
           <Quote size={34} />
           <p>
             “When we care for one another, <em>hope finds a way.</em>”
           </p>
           <span>THE HEART BEHIND OUR MINISTRY</span>
-        </div>
+        </Reveal>
       </section>
       <section className="donate-section" id="donate">
         <div className="wrap donate-inner">
@@ -224,7 +230,7 @@ export default function Home() {
               her family.
             </p>
           </div>
-          <div className="donation-card">
+          <Reveal className="donation-card">
             <span className="donation-icon">
               <Heart size={22} />
             </span>
@@ -239,10 +245,10 @@ export default function Home() {
               Contact us about giving <ArrowUpRight size={17} />
             </a>
             <small>No payment is collected on this website.</small>
-          </div>
+          </Reveal>
         </div>
       </section>
-      <section className="contact-section section wrap" id="contact">
+      <Reveal as="section" className="contact-section section wrap" id="contact">
         <div>
           <div className="eyebrow">
             <span /> LET’S CONNECT
@@ -279,7 +285,7 @@ export default function Home() {
             </span>
           </div>
         </div>
-      </section>
+      </Reveal>
       <footer>
         <div className="wrap">
           <div className="footer-top">
