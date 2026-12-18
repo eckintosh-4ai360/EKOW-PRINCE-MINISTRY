@@ -4,6 +4,7 @@ import { jsPDF } from 'jspdf';
 import { currentUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { ageFromDob } from '@/lib/records';
+import { formatBeneficiaryId } from '@/lib/beneficiary-id';
 export async function GET(request) {
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -18,7 +19,7 @@ export async function GET(request) {
     `Exported ${format} report`,
   ]);
   const rows = result.rows.map((r) => [
-    String(r.id),
+    formatBeneficiaryId(r.id),
     r.full_name,
     r.dob,
     String(ageFromDob(r.dob)),
@@ -74,7 +75,7 @@ export async function GET(request) {
         pdf.addPage();
         y = 18;
       }
-      [14, 27, 92, 119, 132, 174, 225].forEach((x, i) =>
+      [14, 38, 100, 124, 136, 174, 225].forEach((x, i) =>
         pdf.text(String(row[i]).slice(0, i === 1 ? 30 : 22), x, y)
       );
       y += 7;

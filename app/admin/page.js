@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { formatBeneficiaryId } from '@/lib/beneficiary-id';
 import { AdminShell } from './components';
 export const dynamic = 'force-dynamic';
 export default async function Dashboard() {
@@ -89,6 +90,7 @@ export default async function Dashboard() {
                         <Link className="table-name" href={`/admin/records/${r.id}`}>
                           {r.full_name}
                         </Link>
+                        <small className="table-id">{formatBeneficiaryId(r.id)}</small>
                       </td>
                       <td>{r.community || '—'}</td>
                       <td>

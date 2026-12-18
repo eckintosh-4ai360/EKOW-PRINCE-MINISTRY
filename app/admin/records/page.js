@@ -3,6 +3,7 @@ import { Plus, Search, Download, ArrowUpRight } from 'lucide-react';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { ageFromDob } from '@/lib/records';
+import { formatBeneficiaryId, parseBeneficiaryId } from '@/lib/beneficiary-id';
 import { AdminShell, ArchiveRecordButton } from '../components';
 export const dynamic = 'force-dynamic';
 export default async function Records({ searchParams }) {
@@ -11,9 +12,10 @@ export default async function Records({ searchParams }) {
   const q = String(params.q || '').slice(0, 200);
   const status = String(params.status || '');
   const archived = params.view === 'archived';
+  const beneficiaryId = parseBeneficiaryId(q);
   const result = await db().query(
-    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR id::text=$1) AND ($2='' OR status=$2) ORDER BY full_name`,
-    [q, status, archived]
+    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR id::text=$4) AND ($2='' OR status=$2) ORDER BY full_name`,
+    [q, status, archived, beneficiaryId]
   );
   return (
     <AdminShell active="records" email={user.email}>
@@ -98,7 +100,7 @@ export default async function Records({ searchParams }) {
                             {r.full_name}
                           </Link>
                         )}
-                        <small className="table-id">EPM-{String(r.id).padStart(4, '0')}</small>
+                        <small className="table-id">{formatBeneficiaryId(r.id)}</small>
                       </td>
                       <td>{ageFromDob(r.dob)}</td>
                       <td>{r.phone}</td>

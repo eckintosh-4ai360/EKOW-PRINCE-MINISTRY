@@ -1,0 +1,312 @@
+/* Admin colors match the public website and the ministry logo. */
+.admin-layout,
+.login-page {
+  --forest: #46117d;
+  --ink: #2b1b3e;
+  --line: #ece5f0;
+  --admin-purple: #46117d;
+  --admin-deep: #281044;
+  --admin-teal: #007c79;
+  color: var(--ink);
+}
+
+.admin-layout {
+  background: #f8f6fa;
+}
+
+.admin-layout .sidebar {
+  background: var(--admin-deep);
+}
+
+.admin-layout .portal-label,
+.admin-layout .sidebar-bottom {
+  color: #c1aed2;
+}
+
+.admin-layout .sidebar nav a {
+  color: #d0c2db;
+}
+
+.admin-layout .sidebar nav a.active,
+.admin-layout .sidebar nav a:hover {
+  background: #593080;
+  color: #fff;
+}
+
+.admin-layout .sidebar-bottom {
+  border-color: #654d78;
+}
+
+.admin-layout .sidebar-bottom button {
+  color: #f0e8f4;
+}
+
+.admin-layout .admin-top {
+  border-color: #eee7f2;
+  color: #8a7b92;
+}
+
+.admin-layout .admin-top b {
+  color: #cbbcd5;
+}
+
+.admin-layout .admin-top a,
+.admin-layout .back-link,
+.login-page .back-link {
+  color: #68417e;
+}
+
+.admin-layout .eyebrow,
+.login-page .eyebrow {
+  color: var(--admin-teal);
+}
+
+.admin-layout .eyebrow span,
+.login-page .eyebrow span {
+  background: var(--admin-teal);
+}
+
+.admin-layout .admin-page-head p,
+.login-page .login-box > p {
+  color: #75677e;
+}
+
+.admin-layout .button-dark,
+.login-page .button-dark {
+  background: var(--admin-purple);
+  color: #fff;
+}
+
+.admin-layout .button-dark:hover,
+.login-page .button-dark:hover {
+  background: #5d1c99;
+}
+
+.admin-layout .button-outline {
+  border-color: #dfd1e9;
+  color: var(--admin-purple);
+}
+
+.admin-layout .stat-card,
+.admin-layout .table-panel,
+.admin-layout .form-panel,
+.admin-layout .benefits-accordion {
+  border-color: #ece5f0;
+}
+
+.admin-layout .stat-card span {
+  color: #786783;
+}
+
+.admin-layout .stat-card span svg {
+  color: var(--admin-teal);
+}
+
+.admin-layout .stat-card:nth-child(2) span svg {
+  color: #c52a69;
+}
+
+.admin-layout .stat-card:nth-child(3) span svg {
+  color: #b56d0e;
+}
+
+.admin-layout .stat-card small,
+.admin-layout .table-heading p,
+.admin-layout .panel-heading p,
+.admin-layout .benefits-title small,
+.admin-layout .compact-form p,
+.admin-layout .muted {
+  color: #827489;
+}
+
+.admin-layout .table-heading > a,
+.admin-layout .export-links a,
+.admin-layout .empty-state a {
+  color: var(--admin-purple);
+}
+
+.admin-layout .export-links a {
+  border-color: #e6dbea;
+}
+
+.admin-layout th {
+  background: #fbf9fc;
+  color: #87768f;
+}
+
+.admin-layout td {
+  border-color: #f0ebf2;
+  color: #6e6176;
+}
+
+.admin-layout .table-name,
+.admin-layout .empty-state h3 {
+  color: #3b2252;
+}
+
+.admin-layout .table-id,
+.admin-layout .privacy-foot,
+.admin-layout .details-grid dt {
+  color: #88778f;
+}
+
+.admin-layout .status-pill {
+  background: #e4f6f2;
+  color: #087670;
+}
+
+.admin-layout .count-badge {
+  background: #f0e7f8;
+  color: #6a3690;
+}
+
+.admin-layout .empty-state {
+  color: #8f71a3;
+}
+
+.admin-layout .empty-state p {
+  color: #827489;
+}
+
+.admin-layout .admin-reminder {
+  background: #eef9f7;
+}
+
+.admin-layout .admin-reminder > span {
+  color: #c47b1d;
+}
+
+.admin-layout .admin-reminder p {
+  color: #5c7d78;
+}
+
+.admin-layout .admin-reminder b {
+  color: #146b66;
+}
+
+.admin-layout .search-bar > div svg {
+  color: #9a8aa4;
+}
+
+.admin-layout .search-bar button {
+  background: #f0e7f8;
+  color: var(--admin-purple);
+}
+
+.admin-layout input,
+.admin-layout select,
+.admin-layout textarea,
+.login-page input {
+  border-color: #ded5e3;
+  color: #34233f;
+}
+
+.admin-layout input:focus,
+.admin-layout select:focus,
+.admin-layout textarea:focus,
+.login-page input:focus {
+  border-color: #8f60ad;
+}
+
+.admin-layout input::placeholder,
+.admin-layout textarea::placeholder,
+.login-page input::placeholder {
+  color: #ab9db1;
+}
+
+.admin-layout label,
+.login-page label {
+  color: #584861;
+}
+
+.admin-layout label small,
+.admin-layout .optional-label,
+.admin-layout .form-actions {
+  color: #86798c;
+}
+
+.admin-layout .panel-heading span,
+.admin-layout .benefits-title > span {
+  color: var(--admin-teal);
+}
+
+.admin-layout .notes-panel p,
+.admin-layout .history-item p {
+  color: #75687d;
+}
+
+.admin-layout .history-item,
+.admin-layout .attachment-item,
+.admin-layout .benefits-content {
+  border-color: #f0eaf2;
+}
+
+.admin-layout .history-item > span {
+  color: #c52a69;
+}
+
+.admin-layout .history-item small,
+.admin-layout .attachment-item small {
+  color: #86778d;
+}
+
+.admin-layout .attachment-item {
+  color: #68417e;
+}
+
+.admin-layout .profile-photo {
+  border-color: #efe6f5;
+}
+
+.admin-layout .benefits-chevron {
+  color: var(--admin-purple);
+}
+
+.admin-layout .benefits-accordion summary:focus-visible {
+  outline-color: #8f60ad;
+}
+
+.admin-layout .benefit-form {
+  background: #fbf9fc;
+  border-color: #ece5f0;
+}
+
+.login-page .login-art {
+  background:
+    linear-gradient(0deg, rgba(35, 12, 58, 0.91), rgba(51, 18, 76, 0.72)),
+    url('/api/media/hero') center / cover;
+}
+
+.login-page .login-art .eyebrow.light {
+  color: #f4eaf8;
+}
+
+.login-page .login-art .eyebrow.light span {
+  background: #ffbc59;
+}
+
+.login-page .login-art h1 em {
+  color: #ffc067;
+}
+
+.login-page .login-art p,
+.login-page .login-art > small {
+  color: #e6d9ed;
+}
+
+.login-page .password-field button {
+  color: #76518b;
+}
+
+.login-page .password-field button:focus-visible {
+  outline-color: #8f60ad;
+}
+
+.login-page .login-note {
+  border-color: #eee7f2;
+  color: #827489;
+}
+
+.login-page .login-foot {
+  color: #96869e;
+}

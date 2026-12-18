@@ -4,6 +4,7 @@ import { ArrowLeft, Pencil, FileDown, Heart, ChevronDown } from 'lucide-react';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { ageFromDob } from '@/lib/records';
+import { formatBeneficiaryId } from '@/lib/beneficiary-id';
 import { AdminShell, RecordActions, ArchiveRecordButton } from '../../components';
 export const dynamic = 'force-dynamic';
 export default async function Profile({ params }) {
@@ -48,7 +49,7 @@ export default async function Profile({ params }) {
             )}
             <div>
               <div className="eyebrow">
-                <span /> BENEFICIARY PROFILE · EPM-{String(r.id).padStart(4, '0')}
+                <span /> BENEFICIARY PROFILE · {formatBeneficiaryId(r.id)}
               </div>
               <h1>{r.full_name}</h1>
               <p>

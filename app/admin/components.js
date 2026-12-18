@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { formatBeneficiaryId } from '@/lib/beneficiary-id';
 import {
   Heart,
   LayoutDashboard,
@@ -207,6 +208,17 @@ export function RecordForm({ record }) {
           </div>
         </div>
         <div className="form-grid">
+          <label>
+            Beneficiary ID
+            <input
+              value={record ? formatBeneficiaryId(record.id) : 'Generated when the record is saved'}
+              readOnly
+              aria-describedby="beneficiary-id-help"
+            />
+            <small id="beneficiary-id-help">
+              Each beneficiary receives a unique ID automatically.
+            </small>
+          </label>
           {!record && (
             <label className="full">
               Profile photo <span className="optional-label">Optional</span>
