@@ -29,3 +29,20 @@
 .archive-action{display:inline-flex;flex-direction:column;gap:6px}
 .button-danger{border:1px solid #e6c8c5;background:#fff;color:#a4423b}
 .archive-error{font-size:11px;color:#a4423b;white-space:normal}
+
+.children-fields{margin-top:20px}
+
+.benefits-accordion{background:#fff;border:1px solid #e7ede5;margin-bottom:16px}
+.benefits-accordion summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px;cursor:pointer;list-style:none}
+.benefits-accordion summary::-webkit-details-marker{display:none}
+.benefits-accordion summary:focus-visible{outline:2px solid #719774;outline-offset:-3px}
+.benefits-title{display:grid;gap:8px}
+.benefits-title>span{font-size:9px;letter-spacing:.13em;color:#8ca28b;font-weight:700}
+.benefits-title strong{font-size:23px;font-weight:500}
+.benefits-title small{font-size:11px;color:#98a499}
+.benefits-chevron{color:#719774;transition:transform .2s}
+.benefits-accordion[open] .benefits-chevron{transform:rotate(180deg)}
+.benefits-content{border-top:1px solid #eef2ec;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px}
+.benefits-list h3{font-size:20px;margin-bottom:16px}
+.benefit-form{border:1px solid #e7ede5;background:#fafbf9;padding:22px}
+@media(max-width:800px){.benefits-content{grid-template-columns:1fr}.benefits-accordion summary,.benefits-content{padding:22px}}

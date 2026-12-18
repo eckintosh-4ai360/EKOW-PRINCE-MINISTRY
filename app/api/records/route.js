@@ -29,7 +29,7 @@ export async function POST(request) {
   const client = await db().connect();
   try {
     await client.query('BEGIN');
-    const result = await client.query(`INSERT INTO widows (full_name,dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`, [d.full_name,d.dob,d.phone,d.community,d.address,d.emergency_name,d.emergency_relationship,d.emergency_phone,d.status,d.notes,user.id]);
+    const result = await client.query(`INSERT INTO widows (full_name,dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,created_by,number_of_children,children_names) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id`, [d.full_name,d.dob,d.phone,d.community,d.address,d.emergency_name,d.emergency_relationship,d.emergency_phone,d.status,d.notes,user.id,d.number_of_children,d.children_names]);
     const id = result.rows[0].id;
     if (photo) await client.query('INSERT INTO beneficiary_photos (widow_id,content_type,data,created_by) VALUES ($1,$2,$3,$4)', [id,photo.contentType,photo.data,user.id]);
     await client.query('INSERT INTO audit_logs (user_id,action,record_id) VALUES ($1,$2,$3)', [user.id,'Created record',id]);

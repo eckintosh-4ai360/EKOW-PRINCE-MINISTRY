@@ -13,7 +13,7 @@ export async function PUT(request, { params }) {
   const client = await db().connect();
   try {
     await client.query('BEGIN');
-    const result = await client.query(`UPDATE widows SET full_name=$1,dob=$2,phone=$3,community=$4,address=$5,emergency_name=$6,emergency_relationship=$7,emergency_phone=$8,status=$9,notes=$10,updated_at=now() WHERE id=$11 AND archived=false RETURNING id`, [d.full_name,d.dob,d.phone,d.community,d.address,d.emergency_name,d.emergency_relationship,d.emergency_phone,d.status,d.notes,id]);
+    const result = await client.query(`UPDATE widows SET full_name=$1,dob=$2,phone=$3,community=$4,address=$5,emergency_name=$6,emergency_relationship=$7,emergency_phone=$8,status=$9,notes=$10,number_of_children=$11,children_names=$12,updated_at=now() WHERE id=$13 AND archived=false RETURNING id`, [d.full_name,d.dob,d.phone,d.community,d.address,d.emergency_name,d.emergency_relationship,d.emergency_phone,d.status,d.notes,d.number_of_children,d.children_names,id]);
     if (!result.rowCount) { await client.query('ROLLBACK'); return NextResponse.json({ error: 'Record not found.' }, { status: 404 }); }
     await client.query('INSERT INTO audit_logs (user_id,action,record_id) VALUES ($1,$2,$3)', [user.id,'Updated record',id]);
     await client.query('COMMIT'); return NextResponse.json({ id });

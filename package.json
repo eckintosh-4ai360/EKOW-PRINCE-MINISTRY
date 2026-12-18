@@ -8,7 +8,8 @@
     "start": "next start",
     "db:init": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/init-db.mjs",
     "db:seed-media": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/seed-site-media.mjs",
-    "db:migrate-profile-photos": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-profile-photos.mjs"
+    "db:migrate-profile-photos": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-profile-photos.mjs",
+    "db:migrate-children": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-children.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
