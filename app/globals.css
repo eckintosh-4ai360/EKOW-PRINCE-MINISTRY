@@ -15,3 +15,7 @@
 .password-field button{position:absolute;top:0;right:0;bottom:0;width:44px;display:grid;place-items:center;border:0;background:transparent;color:#718a74}
 .password-field button:focus-visible{outline:2px solid #719774;outline-offset:-3px}
 @media(max-width:800px){.admin-brand .brand-logo{width:46px;height:46px;padding:2px}.brand-logo{width:68px;height:62px}}
+
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-admin{gap:8px;white-space:nowrap}
+@media(max-width:500px){.header-actions{gap:6px}.header-admin{padding:12px 10px;font-size:10px;gap:5px}}
