@@ -7,6 +7,7 @@ import {
   Heart,
   LayoutDashboard,
   UsersRound,
+  CalendarDays,
   LogOut,
   ArrowLeft,
   Plus,
@@ -26,7 +27,7 @@ export function AdminShell({ children, active = 'dashboard', email }) {
   return (
     <div className="admin-layout">
       <aside className="sidebar">
-        <Link className="brand admin-brand" href="/">
+        <Link className="brand admin-brand" href="/admin">
           <img className="brand-logo" src="/api/media/logo" alt="Ekow Prince Ministries" />
         </Link>
         <div className="portal-label">ADMIN PORTAL</div>
@@ -36,6 +37,9 @@ export function AdminShell({ children, active = 'dashboard', email }) {
           </Link>
           <Link className={active === 'records' ? 'active' : ''} href="/admin/records">
             <UsersRound size={18} /> Widow records
+          </Link>
+          <Link className={active === 'events' ? 'active' : ''} href="/admin/events">
+            <CalendarDays size={18} /> Events & news
           </Link>
         </nav>
         <div className="sidebar-bottom">
@@ -146,6 +150,8 @@ const blank = {
   notes: '',
   number_of_children: '',
   children_names: [],
+  gender: 'Not recorded',
+  emergency_priority: 'None',
 };
 export function RecordForm({ record }) {
   const [data, setData] = useState(record || blank),
@@ -231,6 +237,14 @@ export function RecordForm({ record }) {
           <label>
             Full name <em>*</em>
             <input {...field('full_name')} required placeholder="Enter full name" />
+          </label>
+          <label>
+            Gender
+            <select {...field('gender')}>
+              <option>Not recorded</option>
+              <option>Female</option>
+              <option>Male</option>
+            </select>
           </label>
           <label>
             Date of birth <em>*</em>
@@ -344,6 +358,15 @@ export function RecordForm({ record }) {
               <option>Temporarily inactive</option>
               <option>No longer receiving support</option>
             </select>
+          </label>
+          <label>
+            Emergency response priority
+            <select {...field('emergency_priority')}>
+              <option>None</option>
+              <option>Urgent</option>
+              <option>Critical</option>
+            </select>
+            <small>Flag people needing follow-up. Keep details in internal notes.</small>
           </label>
           <label className="full">
             Internal notes

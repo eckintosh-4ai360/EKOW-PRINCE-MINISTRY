@@ -310,3 +310,72 @@
 .login-page .login-foot {
   color: #96869e;
 }
+
+.admin-layout .emergency-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+  padding: 18px 22px;
+  background: #fff4f0;
+  border: 1px solid #f2d4cc;
+  color: #963e31;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.admin-layout .emergency-banner strong {
+  font-size: 26px;
+}
+.admin-layout .emergency-banner small {
+  font-size: 11px;
+}
+.admin-layout .priority-pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #fff0e9;
+  color: #983f2c;
+  font-size: 10px;
+  font-weight: 700;
+}
+.admin-layout .event-form {
+  display: grid;
+  gap: 20px;
+}
+.admin-layout .event-form h2 {
+  font-size: 22px;
+}
+.admin-layout .event-form button {
+  justify-self: start;
+}
+.admin-layout .event-publish {
+  flex-direction: row;
+  align-items: center;
+}
+.admin-layout .event-publish input {
+  width: auto;
+  accent-color: #46117d;
+}
+.admin-layout .events-admin-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 36px;
+}
+.admin-layout .events-admin-list > h2 {
+  font-size: 24px;
+}
+.admin-layout .event-editor summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  cursor: pointer;
+  color: #3b2252;
+}
+.admin-layout .event-editor summary span {
+  color: #75677e;
+  font-size: 11px;
+}
+.admin-layout .event-editor .event-form {
+  border: 0;
+  padding: 25px 0 0;
+}

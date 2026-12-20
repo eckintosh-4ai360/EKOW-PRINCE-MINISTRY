@@ -10,7 +10,7 @@ export default async function EditRecord({ params }) {
   const { id } = await params;
   if (!/^\d+$/.test(id)) notFound();
   const result = await db().query(
-    "SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,number_of_children,children_names FROM widows WHERE id=$1 AND archived=false",
+    "SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,number_of_children,children_names,gender,emergency_priority FROM widows WHERE id=$1 AND archived=false",
     [id]
   );
   if (!result.rowCount) notFound();

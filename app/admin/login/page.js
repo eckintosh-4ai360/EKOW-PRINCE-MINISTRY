@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { redirect } from 'next/navigation';
+import { currentUser } from '@/lib/auth';
 import { LoginForm } from '../components';
-export default function Login() {
+export default async function Login() {
+  if (await currentUser()) redirect('/admin');
   return (
     <main className="login-page">
       <div className="login-art">

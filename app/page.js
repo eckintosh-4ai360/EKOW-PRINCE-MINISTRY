@@ -1,6 +1,7 @@
 import './public-theme.css';
 import Link from 'next/link';
 import Reveal from './components/reveal';
+import { db } from '@/lib/db';
 import {
   ArrowDown,
   ArrowRight,
@@ -38,7 +39,30 @@ const programs = [
     copy: 'Skills training and opportunities that help women build confidence and a more secure future.',
   },
 ];
-export default function Home() {
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  let stats = null;
+  let events = null;
+  try {
+    const [statsResult, eventsResult] = await Promise.all([
+      db().query(`SELECT count(*)::int AS total,
+        count(*) FILTER (WHERE gender='Female')::int AS female,
+        count(*) FILTER (WHERE gender='Male')::int AS male,
+        count(*) FILTER (WHERE gender NOT IN ('Female','Male') OR gender IS NULL)::int AS unknown,
+        count(*) FILTER (WHERE date_part('year', age((now() AT TIME ZONE 'Africa/Accra')::date,dob)) < 40)::int AS under_40,
+        count(*) FILTER (WHERE date_part('year', age((now() AT TIME ZONE 'Africa/Accra')::date,dob)) BETWEEN 40 AND 59)::int AS age_40_59,
+        count(*) FILTER (WHERE date_part('year', age((now() AT TIME ZONE 'Africa/Accra')::date,dob)) >= 60)::int AS age_60_plus
+        FROM widows WHERE archived=false`),
+      db().query(
+        "SELECT id,title,to_char(event_date,'YYYY-MM-DD') AS event_date,location,details FROM outreach_events WHERE published=true AND event_date >= (now() AT TIME ZONE 'Africa/Accra')::date ORDER BY event_date,id LIMIT 6"
+      ),
+    ]);
+    stats = statsResult.rows[0];
+    events = eventsResult.rows;
+  } catch (error) {
+    console.error('Unable to load public updates:', error.message);
+  }
   return (
     <main className="public-site">
       <div className="announcement">
@@ -55,6 +79,7 @@ export default function Home() {
           <a href="#about">Our story</a>
           <a href="#work">What we do</a>
           <a href="#support">Get involved</a>
+          <a href="#events">Events</a>
           <a href="#contact">Contact</a>
         </nav>
         <div className="header-actions">
@@ -120,6 +145,49 @@ export default function Home() {
           </a>
         </div>
       </Reveal>
+      <section className="impact-section" aria-labelledby="impact-heading">
+        <div className="wrap">
+          <div className="eyebrow">
+            <span /> OUR COMMUNITY IN NUMBERS
+          </div>
+          <div className="impact-heading">
+            <h2 id="impact-heading">
+              Every number is <em>a life.</em>
+            </h2>
+            <p>Registered beneficiaries in our community, shown as totals.</p>
+          </div>
+          {stats ? (
+            <>
+              <div className="impact-grid">
+                <div className="impact-card impact-total">
+                  <strong>{stats.total}</strong>
+                  <span>Total beneficiaries</span>
+                </div>
+                <div className="impact-card">
+                  <strong>{stats.female}</strong>
+                  <span>Female</span>
+                </div>
+                <div className="impact-card">
+                  <strong>{stats.male}</strong>
+                  <span>Male</span>
+                </div>
+                <div className="impact-card">
+                  <strong>{stats.unknown}</strong>
+                  <span>Gender not recorded</span>
+                </div>
+              </div>
+              <div className="impact-ages">
+                <span>AGE GROUPS</span>
+                <b>Under 40: {stats.under_40}</b>
+                <b>40–59: {stats.age_40_59}</b>
+                <b>60 and above: {stats.age_60_plus}</b>
+              </div>
+            </>
+          ) : (
+            <p className="impact-unavailable">Community statistics are temporarily unavailable.</p>
+          )}
+        </div>
+      </section>
       <section className="values-strip">
         <div className="wrap values-inner">
           <span>FAITH IN ACTION</span>
@@ -204,6 +272,53 @@ export default function Home() {
             </a>
           </div>
         </Reveal>
+      </section>
+      <section className="events-section section" id="events">
+        <div className="wrap">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">
+                <span /> NEWS & EVENTS
+              </div>
+              <h2>
+                Come together.
+                <br />
+                <em>Make a difference.</em>
+              </h2>
+            </div>
+            <p>Upcoming events and updates from our ministry.</p>
+          </div>
+          {events === null ? (
+            <p className="events-empty">Event updates are temporarily unavailable.</p>
+          ) : events.length ? (
+            <div className="events-grid">
+              {events.map((event) => (
+                <article className="event-card" key={event.id}>
+                  <time dateTime={event.event_date}>
+                    {new Intl.DateTimeFormat('en-GH', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    }).format(new Date(`${event.event_date}T00:00:00Z`))}
+                  </time>
+                  <h3>{event.title}</h3>
+                  {event.location && (
+                    <p className="event-location">
+                      <MapPin size={16} />
+                      {event.location}
+                    </p>
+                  )}
+                  {event.details && <p className="event-details">{event.details}</p>}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="events-empty">
+              No upcoming events are published yet. Please check back soon.
+            </p>
+          )}
+        </div>
       </section>
       <section className="quote-section section">
         <Reveal className="wrap quote-inner">
@@ -300,6 +415,7 @@ export default function Home() {
             <div className="footer-nav">
               <a href="#about">Our story</a>
               <a href="#work">Our work</a>
+              <a href="#events">Events</a>
               <a href="#donate">Donate</a>
               <a href="#contact">Contact</a>
             </div>

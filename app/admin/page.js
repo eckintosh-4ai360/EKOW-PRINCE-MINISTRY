@@ -16,7 +16,7 @@ export default async function Dashboard() {
   const user = await requireUser();
   const [stats, recent] = await Promise.all([
     db().query(
-      `SELECT count(*)::int AS total, count(*) FILTER (WHERE status='Active')::int AS active, count(*) FILTER (WHERE created_at >= date_trunc('month',now()))::int AS monthly FROM widows WHERE archived=false`
+      `SELECT count(*)::int AS total, count(*) FILTER (WHERE status='Active')::int AS active, count(*) FILTER (WHERE created_at >= date_trunc('month',now()))::int AS monthly, count(*) FILTER (WHERE emergency_priority IN ('Urgent','Critical'))::int AS emergency FROM widows WHERE archived=false`
     ),
     db().query(
       "SELECT id,full_name,community,status,to_char(created_at,'DD Mon YYYY') AS added FROM widows WHERE archived=false ORDER BY created_at DESC LIMIT 5"
@@ -61,6 +61,14 @@ export default async function Dashboard() {
             <small>New registrations</small>
           </div>
         </div>
+        <Link className="emergency-banner" href="/admin/records?priority=any">
+          <strong>{s.emergency}</strong>
+          <span>
+            Beneficiaries flagged for urgent or critical response
+            <br />
+            <small>View priority records →</small>
+          </span>
+        </Link>
         <div className="table-panel">
           <div className="table-heading">
             <div>

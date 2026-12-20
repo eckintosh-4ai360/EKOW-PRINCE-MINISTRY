@@ -12,10 +12,15 @@ export default async function Records({ searchParams }) {
   const q = String(params.q || '').slice(0, 200);
   const status = String(params.status || '');
   const archived = params.view === 'archived';
+  const priority = ['Urgent', 'Critical'].includes(params.priority)
+    ? params.priority
+    : params.priority === 'any'
+      ? 'any'
+      : '';
   const beneficiaryId = parseBeneficiaryId(q);
   const result = await db().query(
-    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR id::text=$4) AND ($2='' OR status=$2) ORDER BY full_name`,
-    [q, status, archived, beneficiaryId]
+    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status,emergency_priority FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR notes ILIKE '%'||$1||'%' OR id::text=$4) AND ($2='' OR status=$2) AND ($5='' OR ($5='any' AND emergency_priority IN ('Urgent','Critical')) OR emergency_priority=$5) ORDER BY CASE emergency_priority WHEN 'Critical' THEN 0 WHEN 'Urgent' THEN 1 ELSE 2 END, full_name`,
+    [q, status, archived, beneficiaryId, priority]
   );
   return (
     <AdminShell active="records" email={user.email}>
@@ -65,7 +70,11 @@ export default async function Records({ searchParams }) {
             {archived && <input type="hidden" name="view" value="archived" />}
             <div>
               <Search size={18} />
-              <input name="q" defaultValue={q} placeholder="Search name, ID, phone or community" />
+              <input
+                name="q"
+                defaultValue={q}
+                placeholder="Search name, ID, phone, community or notes"
+              />
             </div>
             <select name="status" defaultValue={status}>
               <option value="">All statuses</option>
@@ -73,6 +82,12 @@ export default async function Records({ searchParams }) {
               <option>Under review</option>
               <option>Temporarily inactive</option>
               <option>No longer receiving support</option>
+            </select>
+            <select name="priority" defaultValue={priority} aria-label="Emergency priority">
+              <option value="">All priorities</option>
+              <option value="any">Needs response</option>
+              <option>Urgent</option>
+              <option>Critical</option>
             </select>
             <button>Search</button>
           </form>
@@ -86,6 +101,7 @@ export default async function Records({ searchParams }) {
                     <th>PHONE</th>
                     <th>COMMUNITY</th>
                     <th>STATUS</th>
+                    <th>PRIORITY</th>
                     <th />
                   </tr>
                 </thead>
@@ -107,6 +123,13 @@ export default async function Records({ searchParams }) {
                       <td>{r.community || '—'}</td>
                       <td>
                         <span className="status-pill">{r.status}</span>
+                      </td>
+                      <td>
+                        {r.emergency_priority === 'None' ? (
+                          '—'
+                        ) : (
+                          <span className="priority-pill">{r.emergency_priority}</span>
+                        )}
                       </td>
                       <td>
                         {archived ? (

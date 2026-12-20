@@ -11,7 +11,8 @@
     "db:migrate-profile-photos": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-profile-photos.mjs",
     "db:migrate-children": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-children.mjs",
     "format": "prettier --write app lib scripts package.json jsconfig.json README.md .prettierrc.json",
-    "format:check": "prettier --check app lib scripts package.json jsconfig.json README.md .prettierrc.json"
+    "format:check": "prettier --check app lib scripts package.json jsconfig.json README.md .prettierrc.json",
+    "db:migrate-outreach": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-outreach.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

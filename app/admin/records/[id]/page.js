@@ -82,6 +82,14 @@ export default async function Profile({ params }) {
                 <dd>{ageFromDob(r.date_of_birth)} years</dd>
               </div>
               <div>
+                <dt>Gender</dt>
+                <dd>{r.gender}</dd>
+              </div>
+              <div>
+                <dt>Emergency priority</dt>
+                <dd>{r.emergency_priority}</dd>
+              </div>
+              <div>
                 <dt>Phone</dt>
                 <dd>{r.phone}</dd>
               </div>
