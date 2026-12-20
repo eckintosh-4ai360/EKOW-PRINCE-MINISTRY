@@ -18,6 +18,12 @@ For Vercel runtime, configure `DATABASE_URL` and `SESSION_SECRET` as server-side
 
 Existing databases need `npm run db:migrate-outreach` before deploying the events, public statistics, and emergency-priority features. The public statistics count registered, non-archived beneficiaries; gender is required for new and edited records. Existing records without a valid gender can be found using the 'Needs gender update' filter and should be updated by an administrator. Only published upcoming events appear publicly. Emergency flags and internal notes stay in the admin portal. All current administrator accounts have the same permissions to manage events.
 
+## mNotify SMS settings
+
+For an existing database, run `npm run db:migrate-mnotify` once. Generate a dedicated server-only encryption key using `openssl rand -base64 32` and set it as `SETTINGS_ENCRYPTION_KEY` in `.env.local` and in Vercel. Use the **same key** for each deployment using the same database; keep it private, back it up securely, and do not change or delete it while credentials encrypted with it are in use. Redeploy after adding the Vercel environment variable. Do not use a `NEXT_PUBLIC_` prefix.
+
+Sign in to the admin portal and open **Settings** to enter an mNotify-approved sender ID and API key. The API key is encrypted before it is stored in PostgreSQL and is never returned to the browser after saving. Leave the API key field blank when changing only the sender ID. **Test saved settings** checks the sender ID status with mNotify; it does not send an SMS. This release configures the provider but does not yet provide a screen or workflow for sending messages. All current admin users can change these settings because the app currently has a single admin role.
+
 ## What is included
 
 - Responsive public landing page with ministry information, ways to help, and clearly marked contact and mobile money placeholders. No payments are processed.

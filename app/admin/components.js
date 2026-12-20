@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   UsersRound,
   CalendarDays,
+  Settings,
   LogOut,
   ArrowLeft,
   Plus,
@@ -40,6 +41,9 @@ export function AdminShell({ children, active = 'dashboard', email }) {
           </Link>
           <Link className={active === 'events' ? 'active' : ''} href="/admin/events">
             <CalendarDays size={18} /> Events & news
+          </Link>
+          <Link className={active === 'settings' ? 'active' : ''} href="/admin/settings">
+            <Settings size={18} /> Settings
           </Link>
         </nav>
         <div className="sidebar-bottom">

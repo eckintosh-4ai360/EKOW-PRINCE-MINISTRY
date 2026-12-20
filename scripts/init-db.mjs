@@ -22,6 +22,7 @@ try {
     CREATE TABLE IF NOT EXISTS assistance (id BIGSERIAL PRIMARY KEY, widow_id BIGINT NOT NULL REFERENCES widows(id), assistance_date DATE NOT NULL, type TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', created_by BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT now());
     CREATE TABLE IF NOT EXISTS attachments (id BIGSERIAL PRIMARY KEY, widow_id BIGINT NOT NULL REFERENCES widows(id), filename TEXT NOT NULL, content_type TEXT NOT NULL, data BYTEA NOT NULL, created_by BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT now());
     CREATE TABLE IF NOT EXISTS outreach_events (id BIGSERIAL PRIMARY KEY, title TEXT NOT NULL, event_date DATE NOT NULL, location TEXT NOT NULL DEFAULT '', details TEXT NOT NULL DEFAULT '', published BOOLEAN NOT NULL DEFAULT false, created_by BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+    CREATE TABLE IF NOT EXISTS mnotify_settings (id BOOLEAN PRIMARY KEY DEFAULT true CHECK (id), sender_id TEXT NOT NULL, api_key_ciphertext TEXT NOT NULL, api_key_iv TEXT NOT NULL, api_key_tag TEXT NOT NULL, updated_by BIGINT REFERENCES users(id), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
     CREATE TABLE IF NOT EXISTS audit_logs (id BIGSERIAL PRIMARY KEY, user_id BIGINT REFERENCES users(id), action TEXT NOT NULL, record_id BIGINT, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
   `);
   const hash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);

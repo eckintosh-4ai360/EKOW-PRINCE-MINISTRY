@@ -379,3 +379,22 @@
   border: 0;
   padding: 25px 0 0;
 }
+
+.admin-layout .settings-form {
+  display: grid;
+  gap: 20px;
+}
+.admin-layout .settings-form .panel-heading {
+  margin-bottom: 0;
+}
+.admin-layout .settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.admin-layout .settings-success {
+  padding: 12px;
+  background: #e4f6f2;
+  color: #08645f;
+  font-size: 12px;
+}
