@@ -150,11 +150,15 @@ const blank = {
   notes: '',
   number_of_children: '',
   children_names: [],
-  gender: 'Not recorded',
+  gender: '',
   emergency_priority: 'None',
 };
 export function RecordForm({ record }) {
-  const [data, setData] = useState(record || blank),
+  const [data, setData] = useState(
+      record
+        ? { ...record, gender: ['Female', 'Male'].includes(record.gender) ? record.gender : '' }
+        : blank
+    ),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
   const router = useRouter();
@@ -239,9 +243,11 @@ export function RecordForm({ record }) {
             <input {...field('full_name')} required placeholder="Enter full name" />
           </label>
           <label>
-            Gender
-            <select {...field('gender')}>
-              <option>Not recorded</option>
+            Gender <em>*</em>
+            <select {...field('gender')} required>
+              <option value="" disabled>
+                Select gender
+              </option>
               <option>Female</option>
               <option>Male</option>
             </select>

@@ -17,10 +17,11 @@ export default async function Records({ searchParams }) {
     : params.priority === 'any'
       ? 'any'
       : '';
+  const missingGender = params.gender === 'missing';
   const beneficiaryId = parseBeneficiaryId(q);
   const result = await db().query(
-    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status,emergency_priority FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR notes ILIKE '%'||$1||'%' OR id::text=$4) AND ($2='' OR status=$2) AND ($5='' OR ($5='any' AND emergency_priority IN ('Urgent','Critical')) OR emergency_priority=$5) ORDER BY CASE emergency_priority WHEN 'Critical' THEN 0 WHEN 'Urgent' THEN 1 ELSE 2 END, full_name`,
-    [q, status, archived, beneficiaryId, priority]
+    `SELECT id,full_name,to_char(dob,'YYYY-MM-DD') AS dob,phone,community,status,emergency_priority FROM widows WHERE archived=$3 AND ($1='' OR full_name ILIKE '%'||$1||'%' OR phone ILIKE '%'||$1||'%' OR community ILIKE '%'||$1||'%' OR notes ILIKE '%'||$1||'%' OR id::text=$4) AND ($2='' OR status=$2) AND ($5='' OR ($5='any' AND emergency_priority IN ('Urgent','Critical')) OR emergency_priority=$5) AND (NOT $6::boolean OR gender NOT IN ('Female','Male') OR gender IS NULL) ORDER BY CASE emergency_priority WHEN 'Critical' THEN 0 WHEN 'Urgent' THEN 1 ELSE 2 END, full_name`,
+    [q, status, archived, beneficiaryId, priority, missingGender]
   );
   return (
     <AdminShell active="records" email={user.email}>
@@ -88,6 +89,14 @@ export default async function Records({ searchParams }) {
               <option value="any">Needs response</option>
               <option>Urgent</option>
               <option>Critical</option>
+            </select>
+            <select
+              name="gender"
+              defaultValue={missingGender ? 'missing' : ''}
+              aria-label="Gender information"
+            >
+              <option value="">All gender records</option>
+              <option value="missing">Needs gender update</option>
             </select>
             <button>Search</button>
           </form>

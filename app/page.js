@@ -171,11 +171,12 @@ export default async function Home() {
                   <strong>{stats.male}</strong>
                   <span>Male</span>
                 </div>
-                <div className="impact-card">
-                  <strong>{stats.unknown}</strong>
-                  <span>Gender not recorded</span>
-                </div>
               </div>
+              {stats.unknown > 0 && (
+                <p className="impact-data-note">
+                  Female and male totals reflect records updated with gender.
+                </p>
+              )}
               <div className="impact-ages">
                 <span>AGE GROUPS</span>
                 <b>Under 40: {stats.under_40}</b>

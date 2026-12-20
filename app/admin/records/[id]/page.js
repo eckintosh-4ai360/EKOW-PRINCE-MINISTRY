@@ -83,7 +83,7 @@ export default async function Profile({ params }) {
               </div>
               <div>
                 <dt>Gender</dt>
-                <dd>{r.gender}</dd>
+                <dd>{['Female', 'Male'].includes(r.gender) ? r.gender : 'Update required'}</dd>
               </div>
               <div>
                 <dt>Emergency priority</dt>

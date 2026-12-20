@@ -16,7 +16,7 @@ The database initialization command reads `.env` and `.env.local` using Node's `
 
 For Vercel runtime, configure `DATABASE_URL` and `SESSION_SECRET` as server-side environment variables. Do not use the `NEXT_PUBLIC_` prefix. `ADMIN_EMAIL` and `ADMIN_PASSWORD` are only used by the local initialization command and are not needed for deployed login. Remove them from Vercel if present, and redeploy for environment changes to take effect.
 
-Existing databases need `npm run db:migrate-outreach` before deploying the events, public statistics, and emergency-priority features. The public statistics count registered, non-archived beneficiaries; gender remains 'Not recorded' until an administrator updates the record. Only published upcoming events appear publicly. Emergency flags and internal notes stay in the admin portal. All current administrator accounts have the same permissions to manage events.
+Existing databases need `npm run db:migrate-outreach` before deploying the events, public statistics, and emergency-priority features. The public statistics count registered, non-archived beneficiaries; gender is required for new and edited records. Existing records without a valid gender can be found using the 'Needs gender update' filter and should be updated by an administrator. Only published upcoming events appear publicly. Emergency flags and internal notes stay in the admin portal. All current administrator accounts have the same permissions to manage events.
 
 ## What is included
 

@@ -4,6 +4,7 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 try {
   await pool.query(`
     ALTER TABLE widows ADD COLUMN IF NOT EXISTS gender TEXT NOT NULL DEFAULT 'Not recorded';
+    ALTER TABLE widows ALTER COLUMN gender DROP DEFAULT;
     ALTER TABLE widows ADD COLUMN IF NOT EXISTS emergency_priority TEXT NOT NULL DEFAULT 'None';
     CREATE TABLE IF NOT EXISTS outreach_events (
       id BIGSERIAL PRIMARY KEY,
