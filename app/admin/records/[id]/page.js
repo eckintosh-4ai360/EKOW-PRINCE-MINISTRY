@@ -6,12 +6,13 @@ import { db } from '@/lib/db';
 import { ageFromDob } from '@/lib/records';
 import { formatBeneficiaryId } from '@/lib/beneficiary-id';
 import { AdminShell, RecordActions, ArchiveRecordButton } from '../../components';
+import SmsForm from './sms-form';
 export const dynamic = 'force-dynamic';
 export default async function Profile({ params }) {
   const user = await requireUser(),
     { id } = await params;
   if (!/^\d+$/.test(id)) notFound();
-  const [result, assistance, attachments] = await Promise.all([
+  const [result, assistance, attachments, smsHistory] = await Promise.all([
     db().query(
       "SELECT w.*,to_char(w.dob,'YYYY-MM-DD') AS date_of_birth,to_char(w.created_at,'DD Mon YYYY') AS registered,EXISTS(SELECT 1 FROM beneficiary_photos p WHERE p.widow_id=w.id) AS has_photo FROM widows w WHERE w.id=$1 AND w.archived=false",
       [id]
@@ -22,6 +23,10 @@ export default async function Profile({ params }) {
     ),
     db().query(
       "SELECT id,filename,to_char(created_at,'DD Mon YYYY') AS date FROM attachments WHERE widow_id=$1 ORDER BY created_at DESC",
+      [id]
+    ),
+    db().query(
+      "SELECT id,status,provider_reference,to_char(created_at AT TIME ZONE 'Africa/Accra','DD Mon YYYY HH24:MI') AS date FROM sms_attempts WHERE widow_id=$1 ORDER BY created_at DESC LIMIT 20",
       [id]
     ),
   ]);
@@ -180,6 +185,40 @@ export default async function Profile({ params }) {
             <RecordActions id={id} kind="assistance" />
           </div>
         </details>
+        <section className="form-panel sms-panel">
+          <div className="panel-heading">
+            <div>
+              <span>COMMUNICATION</span>
+              <h2>SMS messages</h2>
+              <p>Send a message to the phone number on this profile.</p>
+            </div>
+          </div>
+          <div className="sms-grid">
+            <SmsForm id={id} name={r.full_name} phone={r.phone} />
+            <div>
+              <h3>Recent attempts</h3>
+              {smsHistory.rowCount ? (
+                smsHistory.rows.map((s) => (
+                  <div className="sms-history" key={s.id}>
+                    <strong>
+                      {s.status === 'submitted'
+                        ? 'Submitted — delivery unconfirmed'
+                        : s.status === 'rejected'
+                          ? 'Not accepted'
+                          : 'Result unknown'}
+                    </strong>
+                    <small>
+                      {s.date} GMT
+                      {s.provider_reference ? ` · mNotify reference: ${s.provider_reference}` : ''}
+                    </small>
+                  </div>
+                ))
+              ) : (
+                <p className="muted">No SMS attempts yet.</p>
+              )}
+            </div>
+          </div>
+        </section>
         <div className="profile-grid">
           <section className="form-panel">
             <div className="panel-heading">

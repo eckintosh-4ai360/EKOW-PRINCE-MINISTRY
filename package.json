@@ -13,7 +13,8 @@
     "format": "prettier --write app lib scripts package.json jsconfig.json README.md .prettierrc.json",
     "format:check": "prettier --check app lib scripts package.json jsconfig.json README.md .prettierrc.json",
     "db:migrate-outreach": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-outreach.mjs",
-    "db:migrate-mnotify": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-mnotify.mjs"
+    "db:migrate-mnotify": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-mnotify.mjs",
+    "db:migrate-sms": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate-sms.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

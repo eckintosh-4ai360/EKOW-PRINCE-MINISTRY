@@ -53,7 +53,10 @@ export default function SettingsForm({ senderId, hasKey, encryptionReady }) {
       <div className="panel-heading">
         <span>SMS PROVIDER</span>
         <h2>mNotify settings</h2>
-        <p>Use an approved mNotify sender ID and an active API key.</p>
+        <p>
+          Use an approved mNotify sender ID and an active API key. Testing checks your settings; it
+          does not send an SMS.
+        </p>
       </div>
       {!encryptionReady && (
         <p className="form-error" role="alert">
