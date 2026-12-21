@@ -224,16 +224,10 @@ export function RecordForm({ record }) {
       const form = new FormData();
       form.append('record', JSON.stringify(payload));
       if (photo) form.append('profile_photo', photo);
-      const res = await fetch(
-        record ? `/api/records/${record.id}` : '/api/records',
-        record
-          ? {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-            }
-          : { method: 'POST', body: form }
-      );
+      const res = await fetch(record ? `/api/records/${record.id}` : '/api/records', {
+        method: record ? 'PUT' : 'POST',
+        body: form,
+      });
       const result = await res.json();
       if (!res.ok) setError(result.error);
       else {
@@ -268,43 +262,55 @@ export function RecordForm({ record }) {
               Each beneficiary receives a unique ID automatically.
             </small>
           </label>
-          {!record && (
-            <fieldset className="full photo-picker">
-              <legend>
-                Profile photo <span className="optional-label">Optional</span>
-              </legend>
-              <div className="photo-picker-options">
-                <label>
-                  Take a photo
-                  <input
-                    type="file"
-                    name="camera_photo"
-                    accept="image/jpeg,image/png,image/webp"
-                    capture="environment"
-                    onChange={(e) => {
-                      if (e.target.files?.length) e.target.form.elements.profile_photo.value = '';
-                    }}
-                  />
-                </label>
-                <label>
-                  Choose from files
-                  <input
-                    type="file"
-                    name="profile_photo"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={(e) => {
-                      if (e.target.files?.length) e.target.form.elements.camera_photo.value = '';
-                    }}
-                  />
-                </label>
+          <fieldset className="full photo-picker">
+            <legend>
+              Profile photo <span className="optional-label">Optional</span>
+            </legend>
+            {record?.has_photo && (
+              <div className="current-profile-photo">
+                <img
+                  className="profile-photo"
+                  src={`/api/records/${record.id}/photo`}
+                  alt="Current profile photo"
+                  width={88}
+                  height={88}
+                />
+                <span>Current photo</span>
               </div>
-              <small>
-                Choose one photo. JPG, PNG or WebP, up to 4 MB. Larger camera photos will be
-                resized. Only authorised staff can view it. Camera availability depends on your
-                device.
-              </small>
-            </fieldset>
-          )}
+            )}
+            <div className="photo-picker-options">
+              <label>
+                Take a photo
+                <input
+                  type="file"
+                  name="camera_photo"
+                  accept="image/jpeg,image/png,image/webp"
+                  capture="environment"
+                  onChange={(e) => {
+                    if (e.target.files?.length) e.target.form.elements.profile_photo.value = '';
+                  }}
+                />
+              </label>
+              <label>
+                Choose from files
+                <input
+                  type="file"
+                  name="profile_photo"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => {
+                    if (e.target.files?.length) e.target.form.elements.camera_photo.value = '';
+                  }}
+                />
+              </label>
+            </div>
+            <small>
+              {record
+                ? 'Choose a new photo to replace the current one, or leave both fields empty to keep it. '
+                : 'Choose one photo. '}
+              JPG, PNG or WebP, up to 4 MB. Larger camera photos will be resized. Only authorised
+              staff can view it. Camera availability depends on your device.
+            </small>
+          </fieldset>
           <label>
             Full name <em>*</em>
             <input {...field('full_name')} required placeholder="Enter full name" />

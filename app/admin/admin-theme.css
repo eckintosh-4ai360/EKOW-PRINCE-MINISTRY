@@ -490,3 +490,12 @@
   height: 100%;
   object-fit: cover;
 }
+
+.admin-layout .current-profile-photo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #75677e;
+  font-size: 11px;
+}

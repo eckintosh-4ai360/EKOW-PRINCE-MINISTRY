@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { currentUser, validOrigin } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { validateRecord } from '@/lib/records';
+import { readProfilePhoto } from '@/lib/profile-photo';
 export async function PUT(request, { params }) {
   const user = await currentUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -9,7 +10,25 @@ export async function PUT(request, { params }) {
     return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
   const { id } = await params;
   if (!/^\d+$/.test(id)) return NextResponse.json({ error: 'Invalid record.' }, { status: 400 });
-  const { clean: d, error } = validateRecord(await request.json());
+  let input, photo;
+  try {
+    if (request.headers.get('content-type')?.startsWith('multipart/form-data')) {
+      const form = await request.formData();
+      input = JSON.parse(form.get('record'));
+      const file = form.get('profile_photo');
+      if (file) {
+        photo = await readProfilePhoto(file);
+        if (photo.error) return NextResponse.json({ error: photo.error }, { status: 400 });
+      }
+    } else {
+      input = await request.json();
+    }
+  } catch {
+    return NextResponse.json({ error: 'Invalid record data.' }, { status: 400 });
+  }
+  if (!input || typeof input !== 'object' || Array.isArray(input))
+    return NextResponse.json({ error: 'Invalid record data.' }, { status: 400 });
+  const { clean: d, error } = validateRecord(input);
   if (error) return NextResponse.json({ error }, { status: 400 });
   const client = await db().connect();
   try {
@@ -39,6 +58,15 @@ export async function PUT(request, { params }) {
     if (!result.rowCount) {
       await client.query('ROLLBACK');
       return NextResponse.json({ error: 'Record not found.' }, { status: 404 });
+    }
+    if (photo) {
+      await client.query(
+        `INSERT INTO beneficiary_photos (widow_id,content_type,data,created_by)
+         VALUES ($1,$2,$3,$4)
+         ON CONFLICT (widow_id) DO UPDATE SET content_type=EXCLUDED.content_type,
+           data=EXCLUDED.data,created_by=EXCLUDED.created_by,created_at=now()`,
+        [id, photo.contentType, photo.data, user.id]
+      );
     }
     await client.query('INSERT INTO audit_logs (user_id,action,record_id) VALUES ($1,$2,$3)', [
       user.id,
