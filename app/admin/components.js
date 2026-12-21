@@ -147,6 +147,8 @@ const blank = {
   phone: '',
   community: '',
   address: '',
+  occupation: '',
+  denomination: '',
   emergency_name: '',
   emergency_relationship: '',
   emergency_phone: '',
@@ -157,6 +159,30 @@ const blank = {
   gender: '',
   emergency_priority: 'None',
 };
+async function resizeCameraPhoto(file) {
+  const imageUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('Unable to read camera photo.'));
+      image.src = imageUrl;
+    });
+    const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Unable to prepare camera photo.');
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+    if (!blob) throw new Error('Unable to prepare camera photo.');
+    return new File([blob], 'camera-photo.jpg', { type: 'image/jpeg' });
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
+
 export function RecordForm({ record }) {
   const [data, setData] = useState(
       record
@@ -177,7 +203,16 @@ export function RecordForm({ record }) {
     setBusy(true);
     setError('');
     try {
-      const photo = e.currentTarget.elements.profile_photo?.files?.[0];
+      const cameraPhoto = e.currentTarget.elements.camera_photo?.files?.[0];
+      let photo = cameraPhoto || e.currentTarget.elements.profile_photo?.files?.[0];
+      if (cameraPhoto && cameraPhoto.size > 4 * 1024 * 1024) {
+        try {
+          photo = await resizeCameraPhoto(cameraPhoto);
+        } catch {
+          setError('Unable to prepare the camera photo. Please try another photo.');
+          return;
+        }
+      }
       if (photo && photo.size > 4 * 1024 * 1024) {
         setError('Choose a profile photo up to 4 MB.');
         return;
@@ -234,13 +269,41 @@ export function RecordForm({ record }) {
             </small>
           </label>
           {!record && (
-            <label className="full">
-              Profile photo <span className="optional-label">Optional</span>
-              <input type="file" name="profile_photo" accept="image/jpeg,image/png,image/webp" />
+            <fieldset className="full photo-picker">
+              <legend>
+                Profile photo <span className="optional-label">Optional</span>
+              </legend>
+              <div className="photo-picker-options">
+                <label>
+                  Take a photo
+                  <input
+                    type="file"
+                    name="camera_photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    capture="environment"
+                    onChange={(e) => {
+                      if (e.target.files?.length) e.target.form.elements.profile_photo.value = '';
+                    }}
+                  />
+                </label>
+                <label>
+                  Choose from files
+                  <input
+                    type="file"
+                    name="profile_photo"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(e) => {
+                      if (e.target.files?.length) e.target.form.elements.camera_photo.value = '';
+                    }}
+                  />
+                </label>
+              </div>
               <small>
-                JPG, PNG or WebP, up to 4 MB. Only authorised staff can view this photo.
+                Choose one photo. JPG, PNG or WebP, up to 4 MB. Larger camera photos will be
+                resized. Only authorised staff can view it. Camera availability depends on your
+                device.
               </small>
-            </label>
+            </fieldset>
           )}
           <label>
             Full name <em>*</em>
@@ -269,6 +332,14 @@ export function RecordForm({ record }) {
           <label>
             Phone number <em>*</em>
             <input {...field('phone')} required placeholder="e.g. 024 000 0000" />
+          </label>
+          <label>
+            Occupation <span className="optional-label">Optional</span>
+            <input {...field('occupation')} maxLength={200} placeholder="Enter occupation" />
+          </label>
+          <label>
+            Denomination <span className="optional-label">Optional</span>
+            <input {...field('denomination')} maxLength={200} placeholder="Enter denomination" />
           </label>
           <label>
             Community

@@ -435,3 +435,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+.admin-layout .photo-picker {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.admin-layout .photo-picker legend {
+  color: #584861;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.admin-layout .photo-picker > small {
+  display: block;
+  color: #86798c;
+  font-size: 10px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.admin-layout .photo-picker-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 500px) {
+  .admin-layout .photo-picker-options {
+    grid-template-columns: 1fr;
+  }
+}

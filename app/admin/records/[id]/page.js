@@ -99,6 +99,14 @@ export default async function Profile({ params }) {
                 <dd>{r.phone}</dd>
               </div>
               <div>
+                <dt>Occupation</dt>
+                <dd>{r.occupation || '—'}</dd>
+              </div>
+              <div>
+                <dt>Denomination</dt>
+                <dd>{r.denomination || '—'}</dd>
+              </div>
+              <div>
                 <dt>Community</dt>
                 <dd>{r.community || '—'}</dd>
               </div>

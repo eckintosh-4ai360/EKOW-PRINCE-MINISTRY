@@ -34,7 +34,7 @@ export async function POST(request) {
   try {
     await client.query('BEGIN');
     const result = await client.query(
-      `INSERT INTO widows (full_name,dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,created_by,number_of_children,children_names,gender,emergency_priority) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+      `INSERT INTO widows (full_name,dob,phone,community,address,emergency_name,emergency_relationship,emergency_phone,status,notes,created_by,number_of_children,children_names,gender,emergency_priority,occupation,denomination) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) RETURNING id`,
       [
         d.full_name,
         d.dob,
@@ -51,6 +51,8 @@ export async function POST(request) {
         d.children_names,
         d.gender,
         d.emergency_priority,
+        d.occupation,
+        d.denomination,
       ]
     );
     const id = result.rows[0].id;

@@ -15,7 +15,7 @@ export async function PUT(request, { params }) {
   try {
     await client.query('BEGIN');
     const result = await client.query(
-      `UPDATE widows SET full_name=$1,dob=$2,phone=$3,community=$4,address=$5,emergency_name=$6,emergency_relationship=$7,emergency_phone=$8,status=$9,notes=$10,number_of_children=$11,children_names=$12,gender=$13,emergency_priority=$14,updated_at=now() WHERE id=$15 AND archived=false RETURNING id`,
+      `UPDATE widows SET full_name=$1,dob=$2,phone=$3,community=$4,address=$5,emergency_name=$6,emergency_relationship=$7,emergency_phone=$8,status=$9,notes=$10,number_of_children=$11,children_names=$12,gender=$13,emergency_priority=$14,occupation=$15,denomination=$16,updated_at=now() WHERE id=$17 AND archived=false RETURNING id`,
       [
         d.full_name,
         d.dob,
@@ -31,6 +31,8 @@ export async function PUT(request, { params }) {
         d.children_names,
         d.gender,
         d.emergency_priority,
+        d.occupation,
+        d.denomination,
         id,
       ]
     );
