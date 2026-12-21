@@ -465,3 +465,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+.admin-layout .dashboard-beneficiary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-layout .dashboard-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f0e7f8;
+  color: #76518b;
+}
+
+.admin-layout .dashboard-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   UsersRound,
+  UserRound,
   HeartHandshake,
   CalendarDays,
   Plus,
@@ -19,7 +20,7 @@ export default async function Dashboard() {
       `SELECT count(*)::int AS total, count(*) FILTER (WHERE status='Active')::int AS active, count(*) FILTER (WHERE created_at >= date_trunc('month',now()))::int AS monthly, count(*) FILTER (WHERE emergency_priority IN ('Urgent','Critical'))::int AS emergency FROM widows WHERE archived=false`
     ),
     db().query(
-      "SELECT id,full_name,community,status,to_char(created_at,'DD Mon YYYY') AS added FROM widows WHERE archived=false ORDER BY created_at DESC LIMIT 5"
+      "SELECT w.id,w.full_name,w.community,w.status,to_char(w.created_at,'DD Mon YYYY') AS added,EXISTS(SELECT 1 FROM beneficiary_photos p WHERE p.widow_id=w.id) AS has_photo FROM widows w WHERE w.archived=false ORDER BY w.created_at DESC LIMIT 5"
     ),
   ]);
   const s = stats.rows[0];
@@ -95,10 +96,31 @@ export default async function Dashboard() {
                   {recent.rows.map((r) => (
                     <tr key={r.id}>
                       <td>
-                        <Link className="table-name" href={`/admin/records/${r.id}`}>
-                          {r.full_name}
-                        </Link>
-                        <small className="table-id">{formatBeneficiaryId(r.id)}</small>
+                        <div className="dashboard-beneficiary">
+                          <Link
+                            href={`/admin/records/${r.id}`}
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            className="dashboard-avatar"
+                          >
+                            {r.has_photo ? (
+                              <img
+                                src={`/api/records/${r.id}/photo`}
+                                alt=""
+                                width={42}
+                                height={42}
+                              />
+                            ) : (
+                              <UserRound size={21} />
+                            )}
+                          </Link>
+                          <div>
+                            <Link className="table-name" href={`/admin/records/${r.id}`}>
+                              {r.full_name}
+                            </Link>
+                            <small className="table-id">{formatBeneficiaryId(r.id)}</small>
+                          </div>
+                        </div>
                       </td>
                       <td>{r.community || '—'}</td>
                       <td>
