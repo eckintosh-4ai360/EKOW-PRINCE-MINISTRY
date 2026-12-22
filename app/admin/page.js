@@ -20,7 +20,7 @@ export default async function Dashboard() {
       `SELECT count(*)::int AS total, count(*) FILTER (WHERE status='Active')::int AS active, count(*) FILTER (WHERE created_at >= date_trunc('month',now()))::int AS monthly, count(*) FILTER (WHERE emergency_priority IN ('Urgent','Critical'))::int AS emergency FROM widows WHERE archived=false`
     ),
     db().query(
-      "SELECT w.id,w.full_name,w.community,w.status,to_char(w.created_at,'DD Mon YYYY') AS added,EXISTS(SELECT 1 FROM beneficiary_photos p WHERE p.widow_id=w.id) AS has_photo FROM widows w WHERE w.archived=false ORDER BY w.created_at DESC LIMIT 5"
+      "SELECT w.id,w.full_name,w.denomination,w.status,to_char(w.created_at,'DD Mon YYYY') AS added,EXISTS(SELECT 1 FROM beneficiary_photos p WHERE p.widow_id=w.id) AS has_photo FROM widows w WHERE w.archived=false ORDER BY w.created_at DESC LIMIT 5"
     ),
   ]);
   const s = stats.rows[0];
@@ -86,7 +86,7 @@ export default async function Dashboard() {
                 <thead>
                   <tr>
                     <th>NAME</th>
-                    <th>COMMUNITY</th>
+                    <th>DENOMINATION</th>
                     <th>STATUS</th>
                     <th>DATE ADDED</th>
                     <th />
@@ -122,7 +122,7 @@ export default async function Dashboard() {
                           </div>
                         </div>
                       </td>
-                      <td>{r.community || '—'}</td>
+                      <td>{r.denomination || '—'}</td>
                       <td>
                         <span className="status-pill">{r.status}</span>
                       </td>
